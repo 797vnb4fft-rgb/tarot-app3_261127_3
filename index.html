@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Card Spread</title>
+  <link rel="preload" as="image" href="images/card_21.png">
+  <link rel="preload" as="image" href="images/card_22.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="opening-overlay" role="dialog" aria-modal="true" aria-label="オープニング演出" tabindex="0">
+    <div class="opening-stars" aria-hidden="true"></div>
+    <div class="opening-scene">
+      <div class="opening-card-glow" aria-hidden="true"></div>
+      <div class="opening-card" aria-hidden="true">
+        <img class="opening-card-face opening-card-back" src="images/card_22.png" alt="" decoding="async">
+        <img class="opening-card-face opening-card-front" src="images/card_21.png" alt="" decoding="async">
+      </div>
+      <div class="opening-sparkles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="opening-title" aria-hidden="true">THE WORLD</p>
+    </div>
+    <button class="opening-skip" type="button">タップしてスキップ</button>
+  </div>
+  <main class="welcome" inert>
+    <h1>Three Card Spread</h1>
+    <section class="screen mode-screen">
+      <h2>占い方を選んでください</h2>
+      <p class="screen-instructions">今日の気持ちに合う占い方を選びましょう。</p>
+      <div class="mode-options">
+        <button class="mode-option one-oracle-option" type="button" aria-label="1枚引き（ワンオラクル）">
+          <img src="images/one_oracle.png" alt="" decoding="async">
+        </button>
+        <button class="mode-option three-card-option" type="button" aria-label="3枚引き">
+          <img src="images/three_card.png" alt="" decoding="async">
+        </button>
+        <button class="mode-option celtic-cross-option" type="button" aria-label="ケルト十字">
+          <img src="images/celtic_cross.png" alt="" decoding="async">
+        </button>
+        <button class="mode-option card-list-option" type="button" aria-label="カード一覧">
+          <img src="images/card_list.png" alt="" decoding="async">
+        </button>
+      </div>
+      <p class="menu-message" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="screen spread-screen" hidden>
+      <h2>占い方を選んでください</h2>
+      <div class="spread-card-grid" role="group" aria-label="3枚引きの占い方">
+        <button class="spread-choice" type="button" data-spread="pastPresentFuture" data-title="時系列で占う" aria-label="時系列で占う。過去・現在・未来" aria-pressed="false">
+          <img src="images/01_timeline.png" alt="" decoding="async">
+        </button>
+        <button class="spread-choice" type="button" data-spread="situationProblemAdvice" data-title="悩みを解決する" aria-label="悩みを解決する。状況・問題・アドバイス" aria-pressed="false">
+          <img src="images/02_problem.png" alt="" decoding="async">
+        </button>
+        <button class="spread-choice" type="button" data-spread="youOtherRelationship" data-title="恋愛・人間関係" aria-label="恋愛・人間関係。あなた・相手・関係性" aria-pressed="false">
+          <img src="images/03_relationship.png" alt="" decoding="async">
+        </button>
+        <button class="spread-choice" type="button" data-spread="morningNoonNight" data-title="1日の運勢" aria-label="1日の運勢。朝・昼・夜" aria-pressed="false">
+          <img src="images/04_daily.png" alt="" decoding="async">
+        </button>
+        <button class="spread-choice" type="button" data-spread="choiceAChoiceBAdvice" data-title="選択肢を比較する" aria-label="選択肢を比較する。A・B・アドバイス" aria-pressed="false">
+          <img src="images/05_choices.png" alt="" decoding="async">
+        </button>
+        <button class="spread-choice" type="button" data-spread="pastPresentOneMonth" data-title="未来を占う" aria-label="未来を占う。過去・現在・1か月後" aria-pressed="false">
+          <img src="images/06_future.png" alt="" decoding="async">
+        </button>
+      </div>
+      <p class="spread-selection-message" role="status" aria-live="polite">占い方を選んでください</p>
+      <button class="shuffle-button start-button" type="button" disabled>カードをシャッフルする</button>
+      <button class="secondary-button mode-back-button" type="button">占い方を選ぶ画面に戻る</button>
+    </section>
+
+    <section class="screen one-setup-screen" hidden>
+      <h2>1枚引き（ワンオラクル）</h2>
+      <p class="screen-instructions">質問をひとつに絞り、カードの答えを自分の状況に重ねて考えてみましょう。</p>
+      <ol class="one-oracle-steps">
+        <li>質問を1つ決める</li>
+        <li>心を落ち着けてシャッフルする</li>
+        <li>カードを1枚引く</li>
+        <li>カードの意味と質問を重ねて考える</li>
+      </ol>
+      <label class="question-label" for="one-oracle-question">あなたの質問（入力しなくても占えます）</label>
+      <textarea id="one-oracle-question" class="question-input" rows="2" maxlength="240" placeholder="例：今日意識するとよいことは？"></textarea>
+      <button class="shuffle-button one-start-button" type="button">質問を思い浮かべてシャッフルする</button>
+      <button class="secondary-button one-mode-back-button" type="button">占い方を選ぶ画面に戻る</button>
+    </section>
+
+    <section class="screen deck-screen" hidden>
+      <h2>カードをシャッフルする</h2>
+      <p class="screen-instructions">カードをよく見て、シャッフルを始めましょう。</p>
+      <div class="deck-grid" aria-label="大アルカナ22枚"></div>
+      <p class="selection-count" aria-live="polite" hidden>選んだカード：0 / 3</p>
+      <button class="shuffle-button one-draw-button" type="button" hidden>選んだカードを開く</button>
+      <button class="shuffle-button show-result-button" type="button" hidden>結果を表示する</button>
+      <button class="shuffle-button deck-action-button" type="button">シャッフルする</button>
+      <button class="secondary-button back-button" type="button">占い方を選ぶ画面に戻る</button>
+    </section>
+
+    <section class="screen result-screen" hidden>
+      <h2 class="result-title"></h2>
+      <p class="screen-instructions">カードを順番に開いて、結果を見てみましょう。</p>
+      <section class="cards" aria-live="polite" aria-label="選んだ占い方の3枚のカード"></section>
+      <button class="secondary-button reset-button" type="button">最初に戻る</button>
+    </section>
+
+    <section class="screen one-result-screen" hidden>
+      <h2 class="one-result-title" tabindex="-1">ワンオラクルのメッセージ</h2>
+      <p class="one-result-question"></p>
+      <article class="card-reading one-result-card"></article>
+      <button class="secondary-button one-reset-button" type="button">占い方を選ぶ画面に戻る</button>
+    </section>
+  </main>
+</body>
+</html>
